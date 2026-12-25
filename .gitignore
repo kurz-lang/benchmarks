@@ -1,0 +1,6 @@
+__pycache__/
+*.exe
+*.pdb
+*.db
+node_modules/
+/projects/log_analyzer/input.txt

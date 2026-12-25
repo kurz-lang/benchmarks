@@ -104,7 +104,7 @@ for a, b in different:
     print("Kurz:   ", a, "\nPython: ", b)
 print(f"{len(STEPS)} requests and the page: {'the same answers' if not different else f'{len(different)} differ'}")
 
-server, python, html, guide = tokens(STORE / "store.kurz"), tokens(HERE / "store_fastapi.py"), tokens(STORE / "store.html"), tokens(ROOT / "llms.txt")
+server, python, html, guide = tokens(STORE / "store.kurz"), tokens(HERE / "store_fastapi.py"), tokens(STORE / "store.html"), tokens(ROOT / "docs" / "llms.txt")
 print(f"| | Kurz | Python | Kurz saves |\n|---|---|---|---|")
 print(f"| Server | {server} | {python} | {100 * (1 - server / python):.0f}% |")
 print(f"| With the web page | {server + html} | {python + html} | {100 * (1 - (server + html) / (python + html)):.0f}% |")

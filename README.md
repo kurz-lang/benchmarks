@@ -2,7 +2,7 @@
 
 How Kurz compares with other languages in tokens, speed and memory. Every program runs, and gives the same answers in each language. Everything was measured on 24 and 25 December 2026.
 
-The programs are in [fresh_ten](fresh_ten/README.md), [fair_ten](fair_ten/README.md), [fair_ten_new](fair_ten_new/README.md) and [sealed_ten](sealed_ten/README.md), which also say how to run them again. The other folders have programs from earlier studies, whose results are no longer shown.
+The programs are in [fresh_ten](fresh_ten/README.md), [fair_ten](fair_ten/README.md), [fair_ten_new](fair_ten_new/README.md), [sealed_ten](sealed_ten/README.md) and [strange_ten](strange_ten/README.md), which also say how to run them again. The other folders have programs from earlier studies, whose results are no longer shown.
 
 ## Ten programs in eight languages
 
@@ -61,7 +61,7 @@ Each time is the fastest of five runs (two for Python and Lua), including the ti
 
 ## Kurz and Python with the guide
 
-Four new AI agents each wrote the same ten programs from a description: two in Kurz and two in Python. The Kurz agents got the short guide, [llms.txt](../llms.txt). All were asked for normal, clean code, and were not told that the length would be compared.
+Four new AI agents each wrote the same ten programs from a description: two in Kurz and two in Python. The Kurz agents got the short guide, [llms.txt](https://kurz-lang.github.io/kurz/llms.txt). All were asked for normal, clean code, and were not told that the length would be compared.
 
 |  | Kurz, first agent | Kurz, second agent | Python, first agent | Python, second agent |
 |---|---|---|---|---|
@@ -202,3 +202,18 @@ All 90 programs were right in the end. The Rust compiler was missing when the Ru
 - The programs run for a short time, so starting is a part of each time.
 - The web, databases and dates, which are built into Kurz, are not in these programs.
 - Everything was measured on one Windows computer with two cores.
+
+## Run them yourself
+
+The scripts expect this folder inside a Kurz folder, under the name `benchmark`:
+
+```
+git clone https://github.com/kurz-lang/kurz.git
+cd kurz
+git clone https://github.com/kurz-lang/benchmarks.git benchmark
+git clone https://github.com/kurz-lang/examples.git
+pip install tiktoken
+python benchmark/check.py
+```
+
+Set up Kurz first with `setup.cmd` or `./setup.sh`.

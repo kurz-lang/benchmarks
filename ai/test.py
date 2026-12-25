@@ -1,7 +1,7 @@
 """Lets an AI write programs in Kurz from the guide alone, and counts what that costs with the mistakes it makes.
 
 Usage: python benchmark/ai/test.py MODEL LANGUAGE [GUIDE] [--runs 1] [--set unseen] [task ...]
-    python benchmark/ai/test.py haiku kurz llms.txt
+    python benchmark/ai/test.py haiku kurz docs/llms.txt
     python benchmark/ai/test.py haiku python
 
 --set chooses the tasks: unseen (unseen.py), later (later.py), or fresh or tasks, the two older sets that helped to improve Kurz.
