@@ -10,4 +10,6 @@ How the test was kept fair:
 - The Rust compiler was missing when the Rust agents first ran the check. It was put back (the same version), and the unchanged check then ran on what they had left. No Rust program was changed after that.
 - [GUIDE.md](GUIDE.md) is the `llms.txt` that the Kurz agents got. `attempts.txt` in each folder lists every check, also the wrong ones.
 
+The times and the memory were measured again on 26 December 2026 with Kurz 0.0.21, in turn with the Kurz of 25 December, Rust 1.100 and Python 3.14. The programs did not change. By then the tasks were known, and some of these programs had served to check that changes to Kurz made nothing slower.
+
 `python check.py` runs all ninety programs again and counts their tokens.
