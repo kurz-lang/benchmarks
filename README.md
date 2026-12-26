@@ -61,6 +61,8 @@ These ten programs hardly use what became faster in Kurz 0.0.21, so here is that
 | Splitting a text into words with `.words()` | 2.0 ms | 2.6 ms | 30 ms |
 | `kurz build` of a small program | 1.3 s | 1.9 s | – |
 
+After Kurz 0.0.21, `kurz build` of the small program went from 1.9 s to 1.1 s: long support functions are now made ready once and then kept.
+
 Capitals take longer because letters with accents are now changed as well; before, they stayed small. Kurz is still slower than Python in three of the 46: adding to the front of a text again and again, turning a text around, and counting a short part in a text.
 
 `kurz run` starts sooner because the support code is made ready once and then kept. The price: that code is no longer improved together with your program, so a program that calculates for long can take up to 45% longer with `kurz run` than when it is built. For the full speed, use `kurz build`.
