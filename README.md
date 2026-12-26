@@ -86,7 +86,7 @@ An AI wrote the same ten programs in each language, in its usual style and with 
 
 Tokens and time are for all ten together, and memory is the middle one.
 
-**Kurz is not the shortest here:** it takes 8% more tokens than Python and 2% more than Nim, but 9% fewer than JavaScript, 17% fewer than Go, 22% fewer than Rust and 40% fewer than C. Counting all ten programs equally, it is 1.2 times as fast as Rust and Go, 1.3 times as fast as Nim, 3 times as fast as JavaScript, 12 times as fast as Lua and 16 times as fast as Python, but takes 1.4 times as long as C. Rust is faster in four of the ten programs, and in the newest test Kurz takes 1.2 times as long as Rust. Kurz is furthest behind C in look and say, 6 times as long, and in Huffman coding, 2.5 times; both also take much more memory than in C or Rust.
+**Kurz is not the shortest here:** it takes 8% more tokens than Python and 2% more than Nim, but 9% fewer than JavaScript, 17% fewer than Go, 22% fewer than Rust and 40% fewer than C. Counting all ten programs equally, it is 1.2 times as fast as Rust and Go, 1.3 times as fast as Nim, 3 times as fast as JavaScript, 12 times as fast as Lua and 16 times as fast as Python, but takes 1.5 times as long as C. Rust is faster in four of the ten programs, and in the newest test Kurz takes 1.2 times as long as Rust. Kurz is furthest behind C in look and say, 6 times as long, and in Huffman coding, 2.5 times; both also take much more memory than in C or Rust.
 
 ### Tokens of each program
 
