@@ -1,6 +1,6 @@
 # Benchmarks
 
-How Kurz compares with other languages in tokens, speed and memory. Every program runs, and gives the same answers in each language. Everything was measured between 24 and 26 December 2026.
+How Kurz compares with other languages in tokens, speed and memory. Every program runs, and gives the same answers in each language. Everything was measured between 24 and 28 December 2026.
 
 The programs are in [fresh_ten](fresh_ten/README.md), [fair_ten](fair_ten/README.md), [fair_ten_new](fair_ten_new/README.md), [sealed_ten](sealed_ten/README.md) and [strange_ten](strange_ten/README.md), which also say how to run them again. The other folders have programs from earlier studies, whose results are no longer shown. The newest test comes first; the [older ones](#older-tests) are at the end.
 
@@ -66,6 +66,50 @@ After Kurz 0.0.21, `kurz build` of the small program went from 1.9 s to 1.1 s: l
 Capitals take longer because letters with accents are now changed as well; before, they stayed small. Kurz is still slower than Python in three of the 46: adding to the front of a text again and again, turning a text around, and counting a short part in a text.
 
 `kurz run` starts sooner because the support code is made ready once and then kept. The price: that code is no longer improved together with your program, so a program that calculates for long can take up to 45% longer with `kurz run` than when it is built. For the full speed, use `kurz build`.
+
+## Web servers
+
+The same small shop, as a web server with a SQLite database of 10,000 products, in four languages: Kurz, Go with its own web server, Node with its own web server, and Python with FastAPI. All four gave the same answers before they were measured. 64 visitors asked at the same time, on a Linux computer of GitHub, on 28 December 2026.
+
+Requests answered in a second, with one processor (more is better):
+
+| | Plain text | 50 products as JSON | A page with 50 rows | One product by its number | 20 cheap products | Save an order |
+|---|---:|---:|---:|---:|---:|---:|
+| Kurz | 119,753 | 35,679 | 41,448 | 20,577 | 12,836 | 1,266 |
+| Go | 48,636 | 22,706 | 20,174 | 17,935 | 10,982 | 1,257 |
+| Node | 34,371 | 16,906 | 15,084 | 16,681 | 10,726 | 1,044 |
+| Python | 7,238 | 1,656 | 5,024 | 4,639 | 2,249 | 1,011 |
+
+The same with two processors:
+
+| | Plain text | 50 products as JSON | A page with 50 rows | One product by its number | 20 cheap products | Save an order |
+|---|---:|---:|---:|---:|---:|---:|
+| Kurz | 118,380 | 35,593 | 40,983 | 28,884 | 15,442 | 1,310 |
+| Go | 70,483 | 29,904 | 25,364 | 24,366 | 13,334 | 818 |
+| Node | 34,445 | 17,137 | 15,071 | 16,692 | 11,064 | 1,058 |
+| Python | 7,173 | 1,646 | 4,917 | 4,306 | 2,166 | 1,007 |
+
+How long the slowest 1 of 100 requests took with one processor, in milliseconds (less is better):
+
+| | Plain text | 50 products as JSON | A page with 50 rows | One product by its number | 20 cheap products | Save an order |
+|---|---:|---:|---:|---:|---:|---:|
+| Kurz | 1.0 | 1.9 | 1.7 | 3.3 | 5.4 | 68 |
+| Go | 2.7 | 5.6 | 6.5 | 7.1 | 12.4 | 64 |
+| Node | 3.0 | 5.5 | 14.4 | 6.0 | 49.3 | 1,430 |
+| Python | 120 | 839 | 209 | 211 | 581 | 1,450 |
+
+At most, Kurz needed 6 MB of memory, Go 17 (31 with two processors), Python 59 and Node 109 (116). The programs have 37 lines in Kurz, 54 in Node, 61 in Python and 123 in Go.
+
+What to keep in mind:
+
+- Kurz uses one processor, and so do Node and Python as they are started here. Go uses all it gets: with a second one it became up to 45% faster at everything but saving. Kurz stayed the same there, except for the two that read from the database, which rose by 40% and 20% but also varied the most between rounds. With many processors, Go can overtake one Kurz program.
+- Saving an order is about the same in Kurz and Go on one processor, because the disk decides there. Go gets slower with two, since its connections to the database wait for each other; giving it a single connection for saving would probably help.
+- A few requests to save an order took longer than two seconds and were given up: in Go with two processors, in Node and in Python, but not in Kurz.
+- Each number is the middle one of three rounds of four seconds. The rounds were mostly within 5% of each other; Kurz's, Go's and Node's database answers on one processor varied by up to 38%.
+- The programs and the load came from one computer, with processors of their own. Kurz wrote no log of the requests, and neither did the others.
+- The AI that works on Kurz wrote all four programs, and someone who knows Go, Node or Python well may make theirs faster.
+
+The programs and the script that measures them are in [web](web); [this workflow](.github/workflows/web.yml) builds and runs them.
 
 ## Ten programs in eight languages
 
@@ -248,8 +292,8 @@ Two agents for each language are few, and all four are the same AI. The one who 
 
 - In the comparison of eight languages, one AI wrote all the programs, and it had also worked on Kurz itself.
 - The programs run for a short time, so starting is a part of each time.
-- The web, databases and dates, which are built into Kurz, are not in these programs.
-- Everything was measured on one Windows computer with two cores.
+- The web and databases are only in the test of [web servers](#web-servers), and dates in none.
+- Everything except the web servers was measured on one Windows computer with two cores.
 
 ## Run them yourself
 
