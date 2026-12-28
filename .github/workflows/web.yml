@@ -1,0 +1,41 @@
+name: Web servers
+on:
+  workflow_dispatch:
+  push:
+    branches: [web]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: kurz-lang/kurz
+          ref: background
+          path: kurz
+      - uses: actions/checkout@v5
+        with:
+          path: benchmarks
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Build
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq wrk
+          pip install -q fastapi uvicorn[standard]
+          kurz/setup.sh > /dev/null
+          cd benchmarks/web
+          ../../kurz/kurz build shop.kurz && mv shop shop_kurz
+          go mod init shop && go get github.com/mattn/go-sqlite3 && go build -o shop_go shop.go
+          nproc; grep -m1 "model name" /proc/cpuinfo; node --version; python3 --version; go version; pip list 2> /dev/null | grep -i "fastapi\|uvicorn\|uvloop"
+      - name: Measure
+        run: cd benchmarks/web && python3 run.py 4 3

@@ -1,0 +1,37 @@
+model Product:
+    name: text
+    price: float
+    stock: int
+
+model Order:
+    product_id: int
+    count: int
+
+products := table("kurz.db", Product)
+orders := table("kurz.db", Order)
+products.index("price")
+
+fill() =
+    for i in 1..10000: products.add(Product("Product <{i}>", (i * 7919 % 10000) / 100, i % 50))
+if products.count() == 0: products.all_or_nothing(fill)
+
+some := products.where("id <= 50")
+
+show(request) =
+    rows := some.map(p => "<tr><td>{escape_html(p.name)}</td><td>{p.price:.2f}</td><td>{p.stock}</td></tr>").join("")
+    page("<!doctype html><html><body><h1>Shop</h1><table>{rows}</table></body></html>")
+
+order(wanted: Order) =
+    if wanted.count < 1: fail(422, "how many?")
+    orders.add(wanted)
+    wanted
+
+log_requests(false)
+serve(8000, {
+    "GET /hello" = request => "Hello"
+    "GET /list" = request => some
+    "GET /page" = show
+    "GET /products/:id" = request => products.get(request.id)
+    "GET /cheap" = request => products.where("price < ? order by price limit 20", float(request.query.max))
+    "POST /orders" = order
+})
