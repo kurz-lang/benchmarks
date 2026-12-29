@@ -1,12 +1,79 @@
 # Benchmarks
 
-How Kurz compares with other languages in tokens, speed and memory. Every program runs, and gives the same answers in each language. Everything was measured between 24 and 28 December 2026.
+How Kurz compares with other languages in tokens, speed and memory. Every program runs, and gives the same answers in each language. Everything was measured between 24 and 29 December 2026.
 
-The programs are in [fresh_ten](fresh_ten/README.md), [fair_ten](fair_ten/README.md), [fair_ten_new](fair_ten_new/README.md), [sealed_ten](sealed_ten/README.md) and [strange_ten](strange_ten/README.md), which also say how to run them again. The other folders have programs from earlier studies, whose results are no longer shown. The newest test comes first; the [older ones](#older-tests) are at the end.
+The programs are in [nine](nine/README.md), [fresh_ten](fresh_ten/README.md), [fair_ten](fair_ten/README.md), [fair_ten_new](fair_ten_new/README.md), [sealed_ten](sealed_ten/README.md) and [strange_ten](strange_ten/README.md), which also say how to run them again. The other folders have programs from earlier studies, whose results are no longer shown. The newest test comes first; the [older ones](#older-tests) are at the end.
+
+## Nine programs drawn by chance: normal, low level and games
+
+**The newest test,** of 29 December 2026. Chance chose the nine programs from three lists of ideas that were written down first ([draw.py](nine/draw.py)): three normal ones, three low-level ones and three games. One AI (Claude, which also develops Kurz) wrote all versions with the same steps, and Kurz was not changed for them. The five low-level or drawing programs were written in Kurz twice: as normal Kurz, and with pointers and own memory in `unsafe:`.
+
+| Average | Time, C = 1 | Memory, C = 1 | Tokens, all nine | To build | Size of a program |
+|---|---:|---:|---:|---:|---:|
+| C | 1.00 | 1.00 | 7293 | 0.5 s | 15 KB |
+| Rust | 1.08 | 1.19 | 6335 | 1.0 s | 870 KB |
+| Kurz, `unsafe:` where there is such a version | 1.14 | 1.32 | 4625 | 0.8 s | 24 KB |
+| Kurz, only normal | 1.45 | 1.71 | 4098 | 0.9 s | 28 KB |
+| Go | 1.54 | 1.69 | 5389 | 0.5 s | 1646 KB |
+| JavaScript | 4.12 | 8.70 | 5195 | – | – |
+| Python | 38.5 | 3.59 | 4422 | – | – |
+
+- **Normal programs:** Kurz takes 1.21 times as long as C and 1.05 times as long as Rust.
+- **Low-level programs:** normal Kurz takes 1.57 times as long as C, with `unsafe:` 1.07 times, about the same as Rust (1.08).
+- **Games:** normal Kurz takes 1.62 times as long as C and Rust, with `unsafe:` in two of the three 1.15 times.
+- **Tokens:** normal Kurz is 7% shorter than Python, 35% shorter than Rust and 44% shorter than C. With `unsafe:`, the five programs grow by 21% and are 19% shorter than in C.
+
+**Weak spots of Kurz here:** pictures and lists of small numbers. Each number in a normal list takes 8 bytes, and each position is checked, so sprites takes 2.2 times as long as C, and packing 4.6 times the memory. In the raycaster even `unsafe:` stays 1.45 times as slow as C. Kurz also needed the most corrections: six of its fourteen versions did not compile at first (a number used as true or false, a name used twice, a long function inside brackets), while all other versions were right the first time.
+
+Time in milliseconds, with the start of the program:
+
+| Program | C | Rust | Go | JavaScript | Python | Kurz | Kurz with `unsafe:` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tournament | 39 | 42 | 50 | 173 | 266 | 32 | – |
+| anagrams | 59 | 130 | 96 | 282 | 891 | 116 | – |
+| calendar | 122 | 78 | 166 | 566 | 1,241 | 131 | – |
+| packing | 96 | 127 | 125 | 292 | 6,416 | 161 | 98 |
+| tree | 503 | 493 | 665 | 1,615 | 4,945 | 679 | 606 |
+| matrix | 51 | 50 | 125 | 541 | 13,876 | 88 | 51 |
+| breakout | 67 | 61 | 90 | 244 | 5,440 | 71 | – |
+| raycaster | 78 | 89 | 173 | 213 | 4,710 | 140 | 112 |
+| sprites | 74 | 70 | 97 | 246 | 14,764 | 164 | 72 |
+
+Most memory in MB:
+
+| Program | C | Rust | Go | JavaScript | Python | Kurz | Kurz with `unsafe:` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tournament | 4.7 | 7.3 | 9.7 | 47.5 | 14.4 | 8.1 | – |
+| anagrams | 11.4 | 13.7 | 16.7 | 64.9 | 17.8 | 17.8 | – |
+| calendar | 8.9 | 17.4 | 33.6 | 154.8 | 85.5 | 26.0 | – |
+| packing | 9.0 | 9.6 | 18.6 | 60.5 | 22.6 | 41.4 | 9.5 |
+| tree | 10.1 | 8.7 | 14.6 | 74.3 | 36.7 | 13.2 | 10.5 |
+| matrix | 6.5 | 7.1 | 8.6 | 44.3 | 39.1 | 11.6 | 6.9 |
+| breakout | 4.4 | 5.0 | 6.0 | 43.0 | 12.0 | 5.1 | – |
+| raycaster | 4.7 | 5.0 | 6.3 | 43.0 | 15.7 | 5.3 | 4.9 |
+| sprites | 4.6 | 5.0 | 6.4 | 43.2 | 19.7 | 5.3 | 4.9 |
+
+Tokens without comments (o200k):
+
+| Program | C | Rust | Go | JavaScript | Python | Kurz | Kurz with `unsafe:` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tournament | 943 | 670 | 560 | 558 | 464 | 397 | – |
+| anagrams | 954 | 396 | 345 | 290 | 191 | 171 | – |
+| calendar | 886 | 613 | 635 | 599 | 493 | 448 | – |
+| packing | 976 | 872 | 793 | 815 | 601 | 602 | 739 |
+| tree | 418 | 523 | 366 | 291 | 282 | 251 | 322 |
+| matrix | 348 | 267 | 277 | 253 | 155 | 179 | 283 |
+| breakout | 735 | 856 | 642 | 621 | 650 | 548 | – |
+| raycaster | 1176 | 1313 | 1086 | 1084 | 991 | 936 | 1025 |
+| sprites | 857 | 825 | 685 | 684 | 595 | 566 | 692 |
+
+**What to know about the numbers:** the time is the middle of nine runs (three for Python), one at a time in random order, on an Intel i5-7200U with Windows 11, plugged in. C was built with `gcc -O2`, Rust with `opt-level=2`. C sorts with its own `qsort`, which is slower than sorting in Rust; that is why Rust beats C in calendar. Python has no added packages: with NumPy, matrix would be many times faster. In matrix, C, Rust, Go, JavaScript and `unsafe:` use 32-bit decimals, but Python and normal Kurz have only 64-bit ones. The games play and draw into memory, without a window, so this does not measure a graphics card. Differences below about 10% mean little. The writer knows Kurz well, so the tokens say less than in the tests with new AI agents below.
+
+Run it again with `python benchmark/nine/compare.py`.
 
 ## Ten strange tasks
 
-**The newest test.** Nine new AI agents wrote ten programs on strange subjects, such as bell ringing, knitting patterns, dice that beat each other in a ring, and the pedigree of a herd. Three wrote them in Kurz, three in Python and three in Rust. The tasks were made by another agent and stayed sealed until this version of Kurz was finished, so Kurz could not be prepared for them.
+Nine new AI agents wrote ten programs on strange subjects, such as bell ringing, knitting patterns, dice that beat each other in a ring, and the pedigree of a herd. Three wrote them in Kurz, three in Python and three in Rust. The tasks were made by another agent and stayed sealed until this version of Kurz was finished, so Kurz could not be prepared for them.
 
 |  | Kurz 1 | Kurz 2 | Kurz 3 | Python 1 | Python 2 | Python 3 | Rust 1 | Rust 2 | Rust 3 |
 |---|---|---|---|---|---|---|---|---|---|
