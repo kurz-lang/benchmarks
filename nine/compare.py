@@ -26,6 +26,14 @@ RUSTC, GO = os.environ.get("RUSTC", "rustc"), os.environ.get("GO", "go")
 build = Path(tempfile.mkdtemp())
 
 
+def move(source, target):
+    # A virus scanner can hold a new program for a moment
+    for turn in range(20):
+        try: return shutil.move(source, target)
+        except PermissionError: time.sleep(0.5)
+    shutil.move(source, target)
+
+
 def make(folder, lang):
     source, program = folder / SOURCES[lang], build / f"{folder.name}-{lang}{EXE}"
     if lang in ("js", "python"): return [shutil.which("node") if lang == "js" else sys.executable, source.name], 0, 0
@@ -39,7 +47,7 @@ def make(folder, lang):
         start = time.perf_counter()
         subprocess.run(line, check=True, stdout=subprocess.DEVNULL)
         times.append(time.perf_counter() - start)
-        if lang in ("kurz", "low"): shutil.move(source.with_suffix(EXE), program)
+        if lang in ("kurz", "low"): move(source.with_suffix(EXE), program)
     return [str(program)], median(times), program.stat().st_size / 1024
 
 
