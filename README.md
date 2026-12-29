@@ -23,7 +23,7 @@ The programs are in [nine](nine/README.md), [fresh_ten](fresh_ten/README.md), [f
 - **Games:** normal Kurz takes 1.62 times as long as C and Rust, with `unsafe:` in two of the three 1.15 times.
 - **Tokens:** normal Kurz is 7% shorter than Python, 35% shorter than Rust and 44% shorter than C. With `unsafe:`, the five programs grow by 21% and are 19% shorter than in C.
 
-**Weak spots of Kurz here:** pictures and lists of small numbers. Each number in a normal list takes 8 bytes, and each position is checked, so sprites takes 2.2 times as long as C, and packing 4.6 times the memory. In the raycaster even `unsafe:` stays 1.45 times as slow as C. Kurz also needed the most corrections: six of its fourteen versions did not compile at first (a number used as true or false, a name used twice, a long function inside brackets), while all other versions were right the first time.
+**Weak spots of Kurz here:** pictures and lists of small numbers. A number in a normal list takes 4 bytes, or 8 if the list holds a number of more than 32 bits, where C can use 1 byte; and most positions and calculations are checked. So sprites, whose colors are such large numbers, takes 2.2 times as long as C, and packing 4.6 times the memory. In the raycaster even `unsafe:` stays 1.45 times as slow as C. Kurz also needed the most corrections: six of its fourteen versions did not compile at first (a number used as true or false, a name used twice, a long function inside brackets), while all other versions were right the first time.
 
 Time in milliseconds, with the start of the program:
 
