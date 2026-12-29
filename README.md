@@ -8,60 +8,60 @@ The programs are in [nine](nine/README.md), [fresh_ten](fresh_ten/README.md), [f
 
 **The newest test,** of 29 December 2026. Chance chose the nine programs from three lists of ideas that were written down first ([draw.py](nine/draw.py)): three normal ones, three low-level ones and three games. One AI (Claude, which also develops Kurz) wrote all versions with the same steps. The five low-level or drawing programs were written in Kurz twice: as normal Kurz, and with pointers and own memory in `unsafe:`.
 
-**These are not the first results.** In the first run, Kurz had not been changed for these programs. After it, Kurz got faster loops, sorting and searching, partly by looking at where these very programs were slow, while the other languages stayed the same. So the first run was the fairer test, and both are here:
+**These are not the first results.** In the first run, Kurz had not been changed for these programs. After it, Kurz got faster loops, sorting, searching and choices between two fields, partly by looking at where these very programs were slow, while the other languages stayed the same. So the first run was the fairer test, and both are here. The middle times move by several percent from run to run on this computer, as Rust and Go show; the fastest times are steadier:
 
-| Average time, C = 1 | First run | Now |
-|---|---:|---:|
-| Rust | 1.08 | 1.05 |
-| Kurz, `unsafe:` where there is such a version | 1.14 | 0.97 |
-| Kurz, only normal | 1.45 | 1.13 |
-| Go | 1.54 | 1.46 |
+| Average time, C = 1 | First run, middle | Now, middle | First run, fastest | Now, fastest |
+|---|---:|---:|---:|---:|
+| Kurz, `unsafe:` where there is such a version | 1.14 | 1.10 | 1.13 | 0.99 |
+| Rust | 1.08 | 1.15 | 1.09 | 1.06 |
+| Kurz, only normal | 1.45 | 1.20 | 1.45 | 1.16 |
+| Go | 1.54 | 1.50 | 1.56 | 1.53 |
 
 On 28 older programs of this repository that also have a Rust version, normal Kurz takes 0.79 times as long as Rust. That was 0.80 before these changes, so other programs gained only about 1%.
 
 | Average now | Time, C = 1 | Memory, C = 1 | Tokens, all nine | To build | Size of a program |
 |---|---:|---:|---:|---:|---:|
-| Kurz, `unsafe:` where there is such a version | 0.97 | 1.33 | 4625 | 1.1 s | 26 KB |
-| C | 1.00 | 1.00 | 7293 | 0.6 s | 15 KB |
-| Rust | 1.05 | 1.19 | 6335 | 1.1 s | 870 KB |
-| Kurz, only normal | 1.13 | 1.70 | 4098 | 1.2 s | 29 KB |
-| Go | 1.46 | 1.70 | 5389 | 0.8 s | 1646 KB |
-| JavaScript | 3.91 | 8.83 | 5195 | – | – |
-| Python | 38.7 | 3.59 | 4422 | – | – |
+| C | 1.00 | 1.00 | 7293 | 0.7 s | 15 KB |
+| Kurz, `unsafe:` where there is such a version | 1.10 | 1.31 | 4625 | 1.4 s | 26 KB |
+| Rust | 1.15 | 1.19 | 6335 | 1.5 s | 870 KB |
+| Kurz, only normal | 1.20 | 1.70 | 4098 | 1.6 s | 29 KB |
+| Go | 1.50 | 1.71 | 5389 | 0.9 s | 1646 KB |
+| JavaScript | 4.05 | 8.89 | 5195 | – | – |
+| Python | 50.5 | 3.58 | 4422 | – | – |
 
-- **Normal programs:** Kurz takes 0.85 times as long as C and 0.78 times as long as Rust.
-- **Low-level programs:** normal Kurz takes 1.54 times as long as C, with `unsafe:` 1.07 times; Rust takes 0.99 times.
-- **Games:** normal Kurz takes 1.11 times as long as C, with `unsafe:` in two of the three 1.02 times; Rust takes 1.07 times.
+- **Normal programs:** Kurz takes 0.91 times as long as C; Rust takes 1.18 times.
+- **Low-level programs:** normal Kurz takes 1.54 times as long as C, with `unsafe:` 1.22 times; Rust takes 1.19 times.
+- **Games:** normal Kurz takes 1.25 times as long as C, with `unsafe:` in two of the three 1.19 times; Rust takes 1.10 times.
 - **Tokens:** normal Kurz is 7% shorter than Python, 35% shorter than Rust and 44% shorter than C. With `unsafe:`, the five programs grow by 21% and are 19% shorter than in C.
 
-**Weak spots of Kurz here:** pictures and lists of small numbers. A number in a normal list takes 4 bytes, or 8 if the list holds a number of more than 32 bits, where C can use 1 byte; and many positions and calculations are checked. So packing takes 1.6 times as long as C and 4.6 times the memory, and matrix, with its larger decimals, 1.9 times as long. Kurz also needed the most corrections: six of its fourteen versions did not compile at first (a number used as true or false, a name used twice, a long function inside brackets), while all other versions were right the first time.
+**Weak spots of Kurz here:** pictures and lists of small numbers. A number in a normal list takes 4 bytes, or 8 if the list holds a number of more than 32 bits, where C can use 1 byte; and many positions and calculations are checked. So packing takes 1.5 times as long as C and 4.6 times the memory, and matrix 2 times as long. In matrix that is the size of the decimals: when the C version also uses 64-bit ones, Kurz needs 83 ms and C 98. Kurz also needed the most corrections: six of its fourteen versions did not compile at first (a number used as true or false, a name used twice, a long function inside brackets), while all other versions were right the first time.
 
 Time in milliseconds, with the start of the program:
 
 | Program | C | Rust | Go | JavaScript | Python | Kurz | Kurz with `unsafe:` |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| tournament | 45 | 47 | 58 | 195 | 405 | 35 | – |
-| anagrams | 70 | 142 | 121 | 326 | 867 | 86 | – |
-| calendar | 139 | 85 | 179 | 640 | 1,375 | 90 | – |
-| packing | 110 | 124 | 127 | 291 | 7,085 | 172 | 113 |
-| tree | 598 | 549 | 795 | 1,910 | 5,692 | 743 | 789 |
-| matrix | 61 | 57 | 124 | 560 | 17,979 | 113 | 55 |
-| breakout | 80 | 74 | 99 | 272 | 6,258 | 80 | – |
-| raycaster | 87 | 111 | 181 | 246 | 5,636 | 97 | 95 |
-| sprites | 84 | 87 | 111 | 260 | 16,104 | 103 | 82 |
+| tournament | 50 | 51 | 63 | 213 | 333 | 35 | – |
+| anagrams | 62 | 150 | 110 | 302 | 1,115 | 105 | – |
+| calendar | 133 | 88 | 181 | 646 | 2,716 | 85 | – |
+| packing | 106 | 154 | 149 | 310 | 10,379 | 162 | 139 |
+| tree | 544 | 599 | 750 | 1,760 | 6,139 | 648 | 787 |
+| matrix | 58 | 60 | 131 | 597 | 19,938 | 115 | 55 |
+| breakout | 80 | 79 | 88 | 263 | 9,519 | 117 | – |
+| raycaster | 89 | 117 | 198 | 254 | 8,075 | 98 | 111 |
+| sprites | 87 | 88 | 104 | 275 | 18,463 | 106 | 81 |
 
 Most memory in MB:
 
 | Program | C | Rust | Go | JavaScript | Python | Kurz | Kurz with `unsafe:` |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| tournament | 4.7 | 7.3 | 10.5 | 47.6 | 14.4 | 8.1 | – |
-| anagrams | 11.4 | 13.7 | 16.7 | 65.1 | 17.7 | 17.8 | – |
-| calendar | 8.9 | 17.4 | 33.5 | 175.2 | 85.4 | 24.5 | – |
-| packing | 9.0 | 9.6 | 18.5 | 60.6 | 22.5 | 41.4 | 9.5 |
-| tree | 10.1 | 8.7 | 14.7 | 74.1 | 36.5 | 13.2 | 12.1 |
-| matrix | 6.5 | 7.1 | 8.5 | 44.7 | 39.2 | 11.6 | 6.9 |
-| breakout | 4.4 | 5.0 | 5.9 | 42.9 | 11.8 | 5.1 | – |
-| raycaster | 4.7 | 5.0 | 6.3 | 42.9 | 15.8 | 5.3 | 4.9 |
+| tournament | 4.7 | 7.3 | 10.5 | 47.4 | 14.3 | 8.1 | – |
+| anagrams | 11.4 | 13.6 | 16.7 | 64.9 | 17.8 | 17.8 | – |
+| calendar | 8.9 | 17.4 | 33.3 | 188.6 | 85.4 | 24.5 | – |
+| packing | 9.0 | 9.6 | 18.7 | 60.6 | 22.5 | 41.4 | 9.5 |
+| tree | 10.1 | 8.7 | 14.7 | 74.4 | 36.5 | 13.2 | 10.6 |
+| matrix | 6.5 | 7.1 | 8.6 | 44.3 | 39.1 | 11.6 | 6.9 |
+| breakout | 4.4 | 5.0 | 6.0 | 42.7 | 11.8 | 5.1 | – |
+| raycaster | 4.7 | 5.0 | 6.4 | 43.0 | 15.5 | 5.3 | 4.9 |
 | sprites | 4.6 | 5.0 | 6.4 | 43.3 | 20.1 | 5.3 | 4.9 |
 
 Tokens without comments (o200k):
