@@ -1,0 +1,290 @@
+[
+{
+"program": "look and say",
+"before": 66.2,
+"now": 54.5,
+"change": -17.6,
+"beforeMiddle": 80.1,
+"nowMiddle": 65.4,
+"changeMiddle": -18.3
+},
+{
+"program": "bell touches (second author)",
+"before": 223.6,
+"now": 201.3,
+"change": -10.0,
+"beforeMiddle": 273.8,
+"nowMiddle": 240.0,
+"changeMiddle": -12.3
+},
+{
+"program": "autocomplete",
+"before": 117.5,
+"now": 107.8,
+"change": -8.2,
+"beforeMiddle": 136.5,
+"nowMiddle": 128.2,
+"changeMiddle": -6.1
+},
+{
+"program": "csv orders (third author)",
+"before": 70.3,
+"now": 67.0,
+"change": -4.7,
+"beforeMiddle": 81.7,
+"nowMiddle": 80.4,
+"changeMiddle": -1.5
+},
+{
+"program": "sudoku",
+"before": 52.3,
+"now": 50.2,
+"change": -4.0,
+"beforeMiddle": 59.6,
+"nowMiddle": 60.5,
+"changeMiddle": 1.4
+},
+{
+"program": "knitting (third author)",
+"before": 23.2,
+"now": 22.4,
+"change": -3.5,
+"beforeMiddle": 28.0,
+"nowMiddle": 27.3,
+"changeMiddle": -2.3
+},
+{
+"program": "paragraphs (second author)",
+"before": 37.3,
+"now": 36.1,
+"change": -3.3,
+"beforeMiddle": 42.6,
+"nowMiddle": 44.0,
+"changeMiddle": 3.3
+},
+{
+"program": "huffman",
+"before": 96.4,
+"now": 93.7,
+"change": -2.8,
+"beforeMiddle": 111.1,
+"nowMiddle": 104.8,
+"changeMiddle": -5.7
+},
+{
+"program": "knitting (second author)",
+"before": 34.6,
+"now": 33.6,
+"change": -2.7,
+"beforeMiddle": 40.9,
+"nowMiddle": 39.1,
+"changeMiddle": -4.4
+},
+{
+"program": "bell touches (third author)",
+"before": 234.8,
+"now": 230.1,
+"change": -2.0,
+"beforeMiddle": 277.5,
+"nowMiddle": 249.1,
+"changeMiddle": -10.3
+},
+{
+"program": "chess engine",
+"before": 43.4,
+"now": 42.7,
+"change": -1.6,
+"beforeMiddle": 50.8,
+"nowMiddle": 49.4,
+"changeMiddle": -2.7
+},
+{
+"program": "csv orders (first author)",
+"before": 73.6,
+"now": 72.7,
+"change": -1.2,
+"beforeMiddle": 82.5,
+"nowMiddle": 87.3,
+"changeMiddle": 5.8
+},
+{
+"program": "sound shift (second author)",
+"before": 74.0,
+"now": 73.4,
+"change": -0.8,
+"beforeMiddle": 88.9,
+"nowMiddle": 90.3,
+"changeMiddle": 1.5
+},
+{
+"program": "ladder",
+"before": 80.2,
+"now": 79.6,
+"change": -0.8,
+"beforeMiddle": 95.1,
+"nowMiddle": 96.6,
+"changeMiddle": 1.6
+},
+{
+"program": "paragraphs (first author)",
+"before": 37.8,
+"now": 37.5,
+"change": -0.7,
+"beforeMiddle": 45.3,
+"nowMiddle": 46.8,
+"changeMiddle": 3.3
+},
+{
+"program": "sound shift (first author)",
+"before": 90.1,
+"now": 89.5,
+"change": -0.7,
+"beforeMiddle": 102.0,
+"nowMiddle": 103.6,
+"changeMiddle": 1.6
+},
+{
+"program": "csv orders (second author)",
+"before": 70.6,
+"now": 70.1,
+"change": -0.6,
+"beforeMiddle": 82.8,
+"nowMiddle": 84.6,
+"changeMiddle": 2.2
+},
+{
+"program": "paragraphs (third author)",
+"before": 44.0,
+"now": 43.9,
+"change": -0.4,
+"beforeMiddle": 52.0,
+"nowMiddle": 53.0,
+"changeMiddle": 2.0
+},
+{
+"program": "digits (second author)",
+"before": 34.5,
+"now": 34.4,
+"change": -0.1,
+"beforeMiddle": 43.1,
+"nowMiddle": 41.6,
+"changeMiddle": -3.5
+},
+{
+"program": "bell touches (first author)",
+"before": 277.0,
+"now": 276.9,
+"change": -0.0,
+"beforeMiddle": 329.4,
+"nowMiddle": 337.6,
+"changeMiddle": 2.5
+},
+{
+"program": "text diff",
+"before": 34.2,
+"now": 34.3,
+"change": 0.1,
+"beforeMiddle": 39.9,
+"nowMiddle": 39.7,
+"changeMiddle": -0.6
+},
+{
+"program": "sound shift (third author)",
+"before": 83.4,
+"now": 83.8,
+"change": 0.5,
+"beforeMiddle": 97.2,
+"nowMiddle": 99.1,
+"changeMiddle": 2.0
+},
+{
+"program": "poker (first author)",
+"before": 35.8,
+"now": 36.2,
+"change": 1.1,
+"beforeMiddle": 44.1,
+"nowMiddle": 45.4,
+"changeMiddle": 2.9
+},
+{
+"program": "ballot count (third author)",
+"before": 47.2,
+"now": 47.8,
+"change": 1.3,
+"beforeMiddle": 58.4,
+"nowMiddle": 56.0,
+"changeMiddle": -4.0
+},
+{
+"program": "options",
+"before": 90.0,
+"now": 91.3,
+"change": 1.4,
+"beforeMiddle": 114.0,
+"nowMiddle": 107.8,
+"changeMiddle": -5.4
+},
+{
+"program": "raycaster",
+"before": 87.1,
+"now": 89.1,
+"change": 2.3,
+"beforeMiddle": 100.9,
+"nowMiddle": 99.6,
+"changeMiddle": -1.3
+},
+{
+"program": "knitting (first author)",
+"before": 33.2,
+"now": 34.4,
+"change": 3.5,
+"beforeMiddle": 43.8,
+"nowMiddle": 43.5,
+"changeMiddle": -0.8
+},
+{
+"program": "poker (third author)",
+"before": 41.1,
+"now": 42.5,
+"change": 3.5,
+"beforeMiddle": 50.4,
+"nowMiddle": 52.1,
+"changeMiddle": 3.3
+},
+{
+"program": "stocks",
+"before": 37.4,
+"now": 38.8,
+"change": 3.8,
+"beforeMiddle": 42.6,
+"nowMiddle": 44.7,
+"changeMiddle": 4.8
+},
+{
+"program": "sprites",
+"before": 83.6,
+"now": 93.4,
+"change": 11.7,
+"beforeMiddle": 96.9,
+"nowMiddle": 110.2,
+"changeMiddle": 13.7
+},
+{
+"program": "spelling (second author)",
+"before": 68.9,
+"now": 77.8,
+"change": 13.0,
+"beforeMiddle": 78.7,
+"nowMiddle": 86.0,
+"changeMiddle": 9.3
+},
+{
+"program": "spelling (first author)",
+"before": 65.1,
+"now": 76.2,
+"change": 17.0,
+"beforeMiddle": 75.8,
+"nowMiddle": 84.3,
+"changeMiddle": 11.1
+}
+]
